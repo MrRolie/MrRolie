@@ -2,9 +2,25 @@
 
 I build software that automates real work end to end, with checks that prove the results. AI coding agents write much of the code under my design.
 
-Most of my attention goes to verification. An agent reporting success is making a claim, not delivering a result, and the distance between those two is where real systems fail quietly. What follows is what I run on. Each rule carries the derivation that would justify retiring it.
+![Market Board, a stock wallpaper that colours each stock by how unusual today's move is for that stock](https://raw.githubusercontent.com/Monelo-Management/monelo-site/main/assets/img/market-board-960.webp)
+
+## Public repos
+
+- **[valiwatt](https://github.com/MrRolie/valiwatt)**: tests a forecast of Québec's hourly electricity demand on months it never saw, checks whether its 90% ranges really hold, and watches for drift. When a check fires, it says what to do and why; it never changes the model on its own. On held-out 2025 data, its hourly error is lower than the version it replaces.
+- **[power-markets](https://github.com/MrRolie/power-markets)**: forecasts and validates the hourly electricity price at the Québec–New York border (the zone New York's grid operator calls "H Q"), day-ahead and real-time, with a monitor that says when to stop trusting the forecast. The plan was frozen before any replay of the held-out year; 3 of 10 model-target pairs beat their baseline, and the report says so as plainly as it would say the opposite.
+- **[seen-before](https://github.com/MrRolie/seen-before)**: does an AI need a trained model to find the past ticket a new one duplicates? Compared on 124 real GitHub issues: a search agent found the earlier issue a little more often than the trained-model pipeline, 71 times against 59, a narrow margin, and it is slower and costs more per answer. [Watch the comparison](https://mrrolie.github.io/seen-before/showcase/).
+- **[lazy-minecraft-server](https://github.com/MrRolie/lazy-minecraft-server)**: a modded Minecraft server for you and your friends, made for an old laptop. Claude Code does the setup; after that the server backs itself up and repairs itself, and you do the handful of steps only a person can do.
+- **[bundled-vs-serial-review](https://github.com/MrRolie/bundled-vs-serial-review)**: a pre-registered study. When AI agents review code, is it better to ask one question per review or all five at once? Across three Claude tiers, asking all at once costs less per real defect caught, at every tier.
+- **[camunda-claim-triage](https://github.com/MrRolie/camunda-claim-triage)**: one model step inside a Camunda 8 process. Claude reads a synthetic insurance claim and extracts its fields, and deterministic code checks them. A person then approves or rejects the claim in Tasklist; the model has no path to that decision.
+- **[housing-decision-engine](https://github.com/MrRolie/housing-decision-engine)**: a present-value engine comparing renting, a condo and a house on a net-wealth basis (Québec/Canada), with seeded Monte Carlo uncertainty. Every default input is sourced and dated, or explicitly marked uncited; when the data cannot decide, the verdict says so.
+- **[deskbook](https://github.com/MrRolie/deskbook)**: the book of a fictional currency desk, in C# on .NET 10 and PostgreSQL. Trades go in; positions per currency and a daily profit and loss in Canadian dollars come out, valued at the real exchange rates the Bank of Canada publishes. The desk and its trades are invented; only the market data is real. It refuses to produce a book for a day with no published rates rather than guess.
+- **[netjsonmon](https://github.com/MrRolie/netjsonmon)** and **[step_criterion](https://github.com/MrRolie/step_criterion)**: a CLI that discovers and ranks the JSON API endpoints in real browser traffic, and a small published Python package for stepwise model selection, explicit about the method's statistical limits.
+
+Also public, outside GitHub: three of my free wallpapers for Wallpaper Engine on the Steam Workshop. **[Market Board](https://steamcommunity.com/sharedfiles/filedetails/?id=3815397645)** colours each stock by how unusual today's move is for that stock. **[Visual Earth](https://steamcommunity.com/sharedfiles/filedetails/?id=3836502655)** is a night globe drawn from public data: the day/night line, aurora, earthquakes, satellites. **[Current Flows](https://steamcommunity.com/sharedfiles/filedetails/?id=3842272056)** draws a live power grid as flowing threads, each source's share of the light matching its share of the grid's generation.
 
 ## Working rules
+
+Most of my attention goes to verification. An agent reporting success is making a claim, not delivering a result, and the distance between those two is where real systems fail quietly. What follows is what I run on. Each rule carries the derivation that would justify retiring it.
 
 **A process cannot certify its own side effect.** If a write matters, confirm it through an independent read path — one the acting process does not control. An exit code and a "written" log line describe intent, not observation.
 
@@ -40,19 +56,6 @@ Most of it is private. Listed together because they are the same problem in diff
 - **Actuarial computation** — life-contingency math where the jurisdictional basis is part of the answer, and internal consistency identities must hold before any number is reported.
 - **Spreadsheet conversion** — turning opaque workbooks into code, with the original workbook as the oracle: nothing counts as correct until the two agree.
 - **Editorial drafting** — nothing is published without my approval of the exact text; the hard part is verifying claims whose readers have no way to check them.
-
-## Public repos
-
-- **[valiwatt](https://github.com/MrRolie/valiwatt)**: tests a forecast of Québec's hourly electricity demand on months it never saw, checks whether its 90% ranges really hold, and watches for drift. When a check fires, it says what to do and why; it never changes the model on its own. On held-out 2025 data, its hourly error is lower than the version it replaces.
-- **[power-markets](https://github.com/MrRolie/power-markets)**: forecasts and validates the hourly electricity price at the Québec–New York border (the zone New York's grid operator calls "H Q"), day-ahead and real-time, with a monitor that says when to stop trusting the forecast. The plan was frozen before any replay of the held-out year; 3 of 10 model-target pairs beat their baseline, and the report says so as plainly as it would say the opposite.
-- **[seen-before](https://github.com/MrRolie/seen-before)**: does an AI need a trained model to find the past ticket a new one duplicates? Compared on 124 real GitHub issues: a search agent found the earlier issue a little more often than the trained-model pipeline, 71 times against 59, a narrow margin, and it is slower and costs more per answer. [Watch the comparison](https://mrrolie.github.io/seen-before/showcase/).
-- **[lazy-minecraft-server](https://github.com/MrRolie/lazy-minecraft-server)**: a modded Minecraft server for you and your friends, made for an old laptop. Claude Code does the setup; after that the server backs itself up and repairs itself, and you do the handful of steps only a person can do.
-- **[bundled-vs-serial-review](https://github.com/MrRolie/bundled-vs-serial-review)**: a pre-registered study. When AI agents review code, is it better to ask one question per review or all five at once? Across three Claude tiers, asking all at once costs less per real defect caught, at every tier.
-- **[camunda-claim-triage](https://github.com/MrRolie/camunda-claim-triage)**: one model step inside a Camunda 8 process. Claude reads a synthetic insurance claim and extracts its fields, and deterministic code checks them. A person then approves or rejects the claim in Tasklist; the model has no path to that decision.
-- **[housing-decision-engine](https://github.com/MrRolie/housing-decision-engine)**: a present-value engine comparing renting, a condo and a house on a net-wealth basis (Québec/Canada), with seeded Monte Carlo uncertainty. Every default input is sourced and dated, or explicitly marked uncited; when the data cannot decide, the verdict says so.
-- **[netjsonmon](https://github.com/MrRolie/netjsonmon)** and **[step_criterion](https://github.com/MrRolie/step_criterion)**: a CLI that discovers and ranks the JSON API endpoints in real browser traffic, and a small published Python package for stepwise model selection, explicit about the method's statistical limits.
-
-Also public, outside GitHub: three free wallpapers for Wallpaper Engine on the Steam Workshop. **[Market Board](https://steamcommunity.com/sharedfiles/filedetails/?id=3815397645)** colours each stock by how unusual today's move is for that stock. **[Visual Earth](https://steamcommunity.com/sharedfiles/filedetails/?id=3836502655)** is a night globe drawn from public data: the day/night line, aurora, earthquakes, satellites. **[Current Flows](https://steamcommunity.com/sharedfiles/filedetails/?id=3842272056)** draws a live power grid as flowing threads, each source's share of the light matching its share of the grid's generation.
 
 ## Background
 
