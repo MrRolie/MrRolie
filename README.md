@@ -2,6 +2,8 @@
 
 I build software that automates real work end to end, with checks that prove the results. AI coding agents write much of the code under my design.
 
+Website: [mrrolie.com](https://mrrolie.com)
+
 ![Market Board, a stock wallpaper that colours each stock by how unusual today's move is for that stock](https://raw.githubusercontent.com/Monelo-Management/monelo-site/main/assets/img/market-board-960.webp)
 
 ## Public repos
